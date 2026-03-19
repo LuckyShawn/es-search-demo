@@ -1,0 +1,102 @@
+[
+  {
+    "id": "article-001",
+    "title": "Elasticsearch入门指南：从零开始构建搜索引擎",
+    "description": "本文详细介绍了Elasticsearch的基本概念、安装配置和核心功能，适合初学者快速入门。",
+    "body": "Elasticsearch是一个基于Lucene的分布式搜索引擎。它提供了RESTful API，支持全文搜索、结构化搜索、聚合分析等功能。本文将从安装开始，逐步讲解索引、映射、查询DSL等核心概念，帮助你快速掌握Elasticsearch的使用方法。我们还将介绍如何使用IK分词器处理中文文本，以及如何优化搜索性能。",
+    "author": "张三",
+    "category": "技术教程",
+    "tags": ["Elasticsearch", "搜索引擎", "全文检索"],
+    "publishDate": "2024-01-15T10:00:00"
+  },
+  {
+    "id": "article-002",
+    "title": "Spring Boot整合Elasticsearch实战",
+    "description": "使用Spring Boot 3.x集成Elasticsearch 8.x，构建高性能搜索API。",
+    "body": "Spring Boot是Java领域最流行的微服务框架。本文介绍如何将Elasticsearch集成到Spring Boot项目中，使用新版Elasticsearch Java Client构建类型安全的搜索API。内容涵盖客户端配置、索引管理、CRUD操作、复杂查询构建等实战场景。",
+    "author": "李四",
+    "category": "技术教程",
+    "tags": ["Spring Boot", "Java", "Elasticsearch"],
+    "publishDate": "2024-02-20T14:30:00"
+  },
+  {
+    "id": "article-003",
+    "title": "深度学习在自然语言处理中的应用",
+    "description": "探索深度学习技术如何革新自然语言处理领域，包括BERT、GPT等模型的原理与实践。",
+    "body": "自然语言处理(NLP)是人工智能的重要分支。近年来，深度学习技术特别是Transformer架构的出现，极大地推动了NLP领域的发展。BERT通过双向编码器实现了对语境的深度理解，GPT系列模型则展示了生成式AI的强大能力。本文将深入分析这些模型的原理，并提供实际应用案例。",
+    "author": "王五",
+    "category": "人工智能",
+    "tags": ["深度学习", "NLP", "BERT", "GPT"],
+    "publishDate": "2024-03-10T09:00:00"
+  },
+  {
+    "id": "article-004",
+    "title": "Kubernetes容器编排最佳实践",
+    "description": "分享在生产环境中使用Kubernetes的经验和最佳实践，包括部署策略、监控和故障排查。",
+    "body": "Kubernetes已成为容器编排的事实标准。本文分享了在大规模生产环境中运行K8s集群的经验，包括如何设计高可用架构、滚动更新策略、资源管理和自动伸缩配置。同时介绍了Prometheus+Grafana监控方案和常见故障排查技巧。",
+    "author": "赵六",
+    "category": "云原生",
+    "tags": ["Kubernetes", "Docker", "云原生", "DevOps"],
+    "publishDate": "2024-04-05T11:00:00"
+  },
+  {
+    "id": "article-005",
+    "title": "Introduction to Machine Learning with Python",
+    "description": "A comprehensive guide to getting started with machine learning using Python, scikit-learn, and TensorFlow.",
+    "body": "Machine learning is transforming industries across the globe. This article provides a hands-on introduction to ML concepts including supervised learning, unsupervised learning, and deep learning. We cover popular Python libraries such as scikit-learn for classical ML algorithms and TensorFlow for neural networks. Practical examples demonstrate classification, regression, and clustering tasks.",
+    "author": "David Chen",
+    "category": "人工智能",
+    "tags": ["Machine Learning", "Python", "TensorFlow"],
+    "publishDate": "2024-05-12T08:00:00"
+  },
+  {
+    "id": "article-006",
+    "title": "微服务架构设计模式详解",
+    "description": "深入讲解微服务架构中常用的设计模式，包括服务发现、熔断器、API网关等。",
+    "body": "微服务架构将单体应用拆分为多个独立部署的服务。本文详细介绍了微服务架构中的核心设计模式：服务注册与发现(Consul/Nacos)、断路器模式(Resilience4j)、API网关(Spring Cloud Gateway)、分布式追踪(Zipkin)、事件驱动架构(Kafka)等。通过实际案例说明如何在项目中应用这些模式。",
+    "author": "张三",
+    "category": "架构设计",
+    "tags": ["微服务", "Spring Cloud", "架构设计"],
+    "publishDate": "2024-06-01T15:00:00"
+  },
+  {
+    "id": "article-007",
+    "title": "React 18新特性与性能优化",
+    "description": "详解React 18的并发特性、Suspense改进和自动批处理，以及前端性能优化策略。",
+    "body": "React 18引入了并发渲染特性，为前端开发带来了新的可能。本文深入讲解Concurrent Mode、useTransition、useDeferredValue等新Hook的使用方法。同时分享了React应用的性能优化策略，包括代码分割、虚拟化长列表、memo缓存策略和Web Vitals优化。",
+    "author": "周七",
+    "category": "前端开发",
+    "tags": ["React", "前端", "JavaScript", "性能优化"],
+    "publishDate": "2024-06-15T10:30:00"
+  },
+  {
+    "id": "article-008",
+    "title": "数据库性能优化：从SQL到索引设计",
+    "description": "全面的数据库性能优化指南，涵盖SQL优化、索引策略、查询计划分析等关键技术。",
+    "body": "数据库性能是应用系统的关键瓶颈。本文从SQL编写最佳实践出发，介绍了索引设计原则、B+树索引结构、联合索引最左匹配原则、覆盖索引等核心概念。通过EXPLAIN分析查询计划，识别慢查询并进行针对性优化。同时介绍了分库分表、读写分离等高级优化策略。",
+    "author": "李四",
+    "category": "数据库",
+    "tags": ["MySQL", "数据库", "性能优化", "SQL"],
+    "publishDate": "2024-07-20T09:00:00"
+  },
+  {
+    "id": "article-009",
+    "title": "Building RESTful APIs with Go and Gin Framework",
+    "description": "Learn how to build high-performance REST APIs using Go programming language and the Gin web framework.",
+    "body": "Go is known for its simplicity and excellent performance in building web services. This article walks through building a production-ready RESTful API using the Gin framework. Topics include routing, middleware, request validation, database integration with GORM, JWT authentication, and graceful shutdown. We also cover testing strategies and deployment with Docker.",
+    "author": "David Chen",
+    "category": "后端开发",
+    "tags": ["Go", "Gin", "REST API", "后端"],
+    "publishDate": "2024-08-05T13:00:00"
+  },
+  {
+    "id": "article-010",
+    "title": "Redis缓存架构实战：从单机到集群",
+    "description": "深入浅出讲解Redis缓存架构的演进，包括缓存策略、集群方案和常见问题解决。",
+    "body": "Redis是最流行的内存数据库和缓存系统。本文介绍了Redis在不同规模场景下的架构方案：单机模式适合开发测试，主从复制保证高可用，Redis Sentinel实现自动故障转移，Redis Cluster提供分布式扩展能力。同时讨论了缓存穿透、缓存雪崩、缓存击穿等常见问题的解决方案。",
+    "author": "赵六",
+    "category": "数据库",
+    "tags": ["Redis", "缓存", "分布式", "高可用"],
+    "publishDate": "2024-09-10T16:00:00"
+  }
+]

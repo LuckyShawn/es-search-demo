@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ES Search Demo</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f0f2f5; color: #333; min-height: 100vh; }
+
+/* Header */
+.header { background: #fff; border-bottom: 1px solid #e8e8e8; padding: 16px 0; position: sticky; top: 0; z-index: 100; }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 16px; }
+.logo { font-size: 20px; font-weight: 700; color: #1a1a1a; white-space: nowrap; }
+.logo span { color: #1677ff; }
+
+/* Search Bar */
+.search-box { flex: 1; position: relative; }
+.search-input { width: 100%; height: 44px; padding: 0 48px 0 16px; border: 2px solid #d9d9d9; border-radius: 8px; font-size: 15px; outline: none; transition: border-color .2s; }
+.search-input:focus { border-color: #1677ff; }
+.search-btn { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: none; background: #1677ff; color: #fff; border-radius: 6px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.search-btn:hover { background: #4096ff; }
+
+/* Suggest Dropdown */
+.suggest-list { position: absolute; top: 48px; left: 0; right: 0; background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.08); display: none; z-index: 200; overflow: hidden; }
+.suggest-list.show { display: block; }
+.suggest-item { padding: 10px 16px; cursor: pointer; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.suggest-item:hover { background: #f5f5f5; }
+.suggest-item .type-tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f0f5ff; color: #1677ff; }
+
+/* Filters */
+.filters { max-width: 960px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.filter-group { display: flex; align-items: center; gap: 4px; }
+.filter-group label { font-size: 13px; color: #666; }
+.filter-group select, .filter-group input { height: 32px; padding: 0 8px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 13px; background: #fff; }
+.filter-group input { width: 100px; }
+.tab-bar { display: flex; gap: 2px; background: #e8e8e8; border-radius: 6px; padding: 2px; }
+.tab-btn { padding: 6px 14px; border: none; background: transparent; border-radius: 4px; cursor: pointer; font-size: 13px; color: #666; transition: all .15s; }
+.tab-btn.active { background: #fff; color: #1677ff; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+/* Content */
+.content { max-width: 960px; margin: 16px auto; padding: 0 20px; }
+.stats { font-size: 13px; color: #999; margin-bottom: 12px; }
+.stats strong { color: #333; }
+
+/* Result Cards */
+.result-card { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #e8e8e8; transition: box-shadow .15s; }
+.result-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.result-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; line-height: 1.4; }
+.result-title em { color: #f5222d; font-style: normal; font-weight: 700; }
+.result-desc { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 8px; }
+.result-desc em { color: #f5222d; font-style: normal; }
+.result-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: #999; }
+.meta-tag { padding: 2px 8px; background: #f5f5f5; border-radius: 4px; }
+.index-badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.index-badge.articles { background: #e6f4ff; color: #1677ff; }
+.index-badge.products { background: #f6ffed; color: #52c41a; }
+.index-badge.user_posts { background: #fff7e6; color: #fa8c16; }
+.price { font-size: 18px; font-weight: 700; color: #f5222d; }
+.score { color: #bbb; font-size: 11px; }
+
+/* Empty & Loading */
+.empty { text-align: center; padding: 60px 20px; color: #999; }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.loading { text-align: center; padding: 40px; color: #999; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: center; gap: 6px; margin: 20px 0 40px; }
+.page-btn { padding: 6px 14px; border: 1px solid #d9d9d9; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.page-btn:hover { border-color: #1677ff; color: #1677ff; }
+.page-btn.active { background: #1677ff; color: #fff; border-color: #1677ff; }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">ES <span>Search</span> Demo</div>
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="text" placeholder="搜索文章、商品、帖子... 支持中英文混合搜索" autocomplete="off">
+      <button class="search-btn" onclick="doSearch()" title="搜索">&#x1F50D;</button>
+      <div class="suggest-list" id="suggestList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="tab-bar">
+    <button class="tab-btn active" data-type="" onclick="switchTab(this)">全部</button>
+    <button class="tab-btn" data-type="articles" onclick="switchTab(this)">文章</button>
+    <button class="tab-btn" data-type="products" onclick="switchTab(this)">商品</button>
+    <button class="tab-btn" data-type="user_posts" onclick="switchTab(this)">帖子</button>
+  </div>
+  <div class="filter-group">
+    <label>分类:</label>
+    <input id="filterCategory" type="text" placeholder="如: 技术教程">
+  </div>
+  <div class="filter-group">
+    <label>价格:</label>
+    <input id="priceMin" type="number" placeholder="最低" style="width:80px">
+    <span>-</span>
+    <input id="priceMax" type="number" placeholder="最高" style="width:80px">
+  </div>
+</div>
+
+<div class="content">
+  <div class="stats" id="stats"></div>
+  <div id="results">
+    <div class="empty">
+      <div class="empty-icon">&#x1F50E;</div>
+      <div>输入关键词开始搜索</div>
+      <div style="margin-top:8px;font-size:13px">试试: Elasticsearch, 深度学习, MacBook, Spring Boot, 耳机</div>
+    </div>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<script>
+const API = '';
+let currentType = '';
+let currentPage = 0;
+let currentKeyword = '';
+let suggestTimer = null;
+
+const input = document.getElementById('searchInput');
+const suggestList = document.getElementById('suggestList');
+
+// Enter to search
+input.addEventListener('keydown', e => { if (e.key === 'Enter') { hideSuggest(); doSearch(); } });
+
+// Autocomplete on typing
+input.addEventListener('input', () => {
+  clearTimeout(suggestTimer);
+  const v = input.value.trim();
+  if (v.length < 1) { hideSuggest(); return; }
+  suggestTimer = setTimeout(() => fetchSuggest(v), 200);
+});
+
+// Click outside to hide suggest
+document.addEventListener('click', e => { if (!e.target.closest('.search-box')) hideSuggest(); });
+
+function hideSuggest() { suggestList.classList.remove('show'); }
+
+async function fetchSuggest(prefix) {
+  try {
+    const r = await fetch(`${API}/api/v1/suggest?prefix=${encodeURIComponent(prefix)}&size=6`);
+    const d = await r.json();
+    if (!d.success || !d.data.suggestions.length) { hideSuggest(); return; }
+    const typeLabel = { articles: '文章', products: '商品', user_posts: '帖子' };
+    suggestList.innerHTML = d.data.suggestions.map(s =>
+      `<div class="suggest-item" onclick="pickSuggest('${s.text.replace(/'/g,"\\'")}')">
+        <span>${s.text}</span>
+        <span class="type-tag">${typeLabel[s.indexType] || s.indexType}</span>
+      </div>`
+    ).join('');
+    suggestList.classList.add('show');
+  } catch(e) { hideSuggest(); }
+}
+
+function pickSuggest(text) { input.value = text; hideSuggest(); doSearch(); }
+
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentType = btn.dataset.type;
+  if (currentKeyword) { currentPage = 0; doSearch(); }
+}
+
+async function doSearch(page) {
+  const keyword = input.value.trim();
+  if (!keyword) return;
+  currentKeyword = keyword;
+  if (page !== undefined) currentPage = page;
+
+  const body = { keyword, page: currentPage, size: 10 };
+  if (currentType) body.indexTypes = [currentType];
+  const cat = document.getElementById('filterCategory').value.trim();
+  if (cat) body.category = cat;
+  const pMin = document.getElementById('priceMin').value;
+  const pMax = document.getElementById('priceMax').value;
+  if (pMin) body.priceMin = Number(pMin);
+  if (pMax) body.priceMax = Number(pMax);
+
+  let url = `${API}/api/v1/search`;
+  if (currentType === 'articles') url += '/articles';
+  else if (currentType === 'products') url += '/products';
+  else if (currentType === 'user_posts') url += '/user-posts';
+
+  document.getElementById('results').innerHTML = '<div class="loading">搜索中...</div>';
+  document.getElementById('stats').textContent = '';
+  document.getElementById('pagination').innerHTML = '';
+
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.message);
+    renderResults(d.data);
+  } catch(e) {
+    document.getElementById('results').innerHTML = `<div class="empty"><div>搜索失败: ${e.message}</div></div>`;
+  }
+}
+
+function renderResults(data) {
+  const { total, took, hits, page, size } = data;
+  document.getElementById('stats').innerHTML = `找到 <strong>${total}</strong> 条结果，用时 <strong>${took}ms</strong>`;
+
+  if (!hits.length) {
+    document.getElementById('results').innerHTML = '<div class="empty"><div class="empty-icon">&#x1F614;</div><div>没有找到匹配的结果</div></div>';
+    return;
+  }
+
+  const typeLabel = { articles: '文章', products: '商品', user_posts: '帖子' };
+  document.getElementById('results').innerHTML = hits.map(h => {
+    const s = h.source;
+    const hl = h.highlights || {};
+    const title = hl.title?.[0] || hl.name?.[0] || s.title || s.name || 'Untitled';
+    const desc = hl.description?.[0] || hl.body?.[0] || hl.content?.[0] || s.description || s.body || s.content || '';
+    const truncDesc = desc.length > 200 ? desc.substring(0, 200) + '...' : desc;
+    const idx = h.indexName || '';
+
+    let meta = `<span class="index-badge ${idx}">${typeLabel[idx] || idx}</span>`;
+    if (s.author) meta += `<span class="meta-tag">${s.author}</span>`;
+    if (s.category) meta += `<span class="meta-tag">${s.category}</span>`;
+    if (s.brand) meta += `<span class="meta-tag">${s.brand}</span>`;
+    if (s.tags) s.tags.forEach(t => { meta += `<span class="meta-tag">${t}</span>`; });
+    if (s.price != null) meta += `<span class="price">&yen;${Number(s.price).toFixed(0)}</span>`;
+    if (s.likeCount != null) meta += `<span>&#x1F44D; ${s.likeCount}</span>`;
+    meta += `<span class="score">score: ${h.score.toFixed(2)}</span>`;
+
+    return `<div class="result-card">
+      <div class="result-title">${title}</div>
+      <div class="result-desc">${truncDesc}</div>
+      <div class="result-meta">${meta}</div>
+    </div>`;
+  }).join('');
+
+  // Pagination
+  const totalPages = Math.ceil(total / size);
+  if (totalPages > 1) {
+    let pg = '';
+    pg += `<button class="page-btn" onclick="doSearch(${page-1})" ${page===0?'disabled':''}>&#x25C0; 上一页</button>`;
+    const start = Math.max(0, page - 2), end = Math.min(totalPages, start + 5);
+    for (let i = start; i < end; i++) {
+      pg += `<button class="page-btn ${i===page?'active':''}" onclick="doSearch(${i})">${i+1}</button>`;
+    }
+    pg += `<button class="page-btn" onclick="doSearch(${page+1})" ${page>=totalPages-1?'disabled':''}>下一页 &#x25B6;</button>`;
+    document.getElementById('pagination').innerHTML = pg;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "properties": {
+    "id": {
+      "type": "keyword"
+    },
+    "name": {
+      "type": "text",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym",
+      "fields": {
+        "en": {
+          "type": "text",
+          "analyzer": "english_custom"
+        },
+        "keyword": {
+          "type": "keyword",
+          "ignore_above": 256
+        }
+      }
+    },
+    "description": {
+      "type": "text",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym",
+      "fields": {
+        "en": {
+          "type": "text",
+          "analyzer": "english_custom"
+        }
+      }
+    },
+    "price": {
+      "type": "scaled_float",
+      "scaling_factor": 100
+    },
+    "category": {
+      "type": "keyword"
+    },
+    "brand": {
+      "type": "keyword"
+    },
+    "specs": {
+      "type": "object",
+      "dynamic": true
+    },
+    "tags": {
+      "type": "keyword"
+    },
+    "status": {
+      "type": "keyword"
+    },
+    "createTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd'T'HH:mm:ss||epoch_millis"
+    },
+    "updateTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd'T'HH:mm:ss||epoch_millis"
+    },
+    "suggest": {
+      "type": "completion",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym"
+    }
+  }
+}

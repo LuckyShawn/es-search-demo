@@ -1,0 +1,112 @@
+[
+  {
+    "id": "product-001",
+    "name": "MacBook Pro 16英寸 M3 Pro芯片",
+    "description": "搭载M3 Pro芯片的MacBook Pro，18GB统一内存，512GB固态硬盘，Liquid Retina XDR显示屏。",
+    "price": 19999.00,
+    "category": "电脑",
+    "brand": "Apple",
+    "specs": {"cpu": "M3 Pro", "memory": "18GB", "storage": "512GB SSD", "screen": "16.2英寸"},
+    "tags": ["笔记本电脑", "MacBook", "Apple"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-002",
+    "name": "iPhone 15 Pro Max 256GB",
+    "description": "A17 Pro芯片，钛金属外观设计，4800万像素主摄，USB-C接口，支持空间视频拍摄。",
+    "price": 9999.00,
+    "category": "手机",
+    "brand": "Apple",
+    "specs": {"cpu": "A17 Pro", "storage": "256GB", "screen": "6.7英寸", "camera": "4800万像素"},
+    "tags": ["智能手机", "iPhone", "Apple"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-003",
+    "name": "华为Mate 60 Pro 512GB",
+    "description": "麒麟9000S芯片，超可靠玄武架构，5000万像素超感知主摄，卫星通话功能。",
+    "price": 7999.00,
+    "category": "手机",
+    "brand": "华为",
+    "specs": {"cpu": "麒麟9000S", "storage": "512GB", "screen": "6.82英寸", "camera": "5000万像素"},
+    "tags": ["智能手机", "华为", "国产手机"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-004",
+    "name": "Sony WH-1000XM5 无线降噪耳机",
+    "description": "业界领先的降噪性能，30小时续航，多点连接，自适应声音控制。",
+    "price": 2699.00,
+    "category": "耳机",
+    "brand": "Sony",
+    "specs": {"type": "头戴式", "noise_cancelling": "主动降噪", "battery": "30小时", "bluetooth": "5.3"},
+    "tags": ["无线耳机", "降噪耳机", "Sony"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-005",
+    "name": "Dell U2723QE 4K显示器",
+    "description": "27英寸4K IPS Black面板，USB-C 90W供电，HDR400，99% sRGB色域。",
+    "price": 4299.00,
+    "category": "显示器",
+    "brand": "Dell",
+    "specs": {"size": "27英寸", "resolution": "3840x2160", "panel": "IPS Black", "usb_c": "90W PD"},
+    "tags": ["显示器", "4K", "办公"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-006",
+    "name": "机械键盘 Cherry MX青轴 87键",
+    "description": "Cherry原厂MX青轴，87键紧凑布局，PBT双色注塑键帽，白色背光。",
+    "price": 499.00,
+    "category": "键盘",
+    "brand": "Cherry",
+    "specs": {"switch": "MX Blue", "keys": "87", "keycap": "PBT双色注塑", "backlight": "白色"},
+    "tags": ["机械键盘", "Cherry", "办公外设"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-007",
+    "name": "Samsung 990 Pro 2TB NVMe SSD",
+    "description": "PCIe 4.0 NVMe固态硬盘，顺序读取7450MB/s，适合高性能计算和游戏存储。",
+    "price": 1299.00,
+    "category": "存储",
+    "brand": "Samsung",
+    "specs": {"capacity": "2TB", "interface": "PCIe 4.0 NVMe", "read_speed": "7450MB/s", "write_speed": "6900MB/s"},
+    "tags": ["固态硬盘", "SSD", "存储"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-008",
+    "name": "小米14 Ultra 摄影套装版",
+    "description": "骁龙8 Gen3处理器，徕卡光学系统，一英寸主摄传感器，配备专业摄影手柄。",
+    "price": 6999.00,
+    "category": "手机",
+    "brand": "小米",
+    "specs": {"cpu": "骁龙8 Gen3", "storage": "512GB", "screen": "6.73英寸", "camera": "5000万像素一英寸"},
+    "tags": ["智能手机", "小米", "摄影手机"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-009",
+    "name": "Logitech MX Master 3S 无线鼠标",
+    "description": "静音点击，8K DPI传感器，MagSpeed电磁滚轮，USB-C充电，支持三设备切换。",
+    "price": 799.00,
+    "category": "鼠标",
+    "brand": "Logitech",
+    "specs": {"dpi": "8000", "battery": "70天", "connectivity": "蓝牙+USB接收器", "buttons": "7"},
+    "tags": ["无线鼠标", "办公鼠标", "Logitech"],
+    "status": "on_sale"
+  },
+  {
+    "id": "product-010",
+    "name": "ThinkPad X1 Carbon Gen 11",
+    "description": "Intel 13代酷睿i7处理器，14英寸2.8K OLED屏，32GB内存，1TB SSD，商务轻薄本。",
+    "price": 13999.00,
+    "category": "电脑",
+    "brand": "Lenovo",
+    "specs": {"cpu": "Intel i7-1365U", "memory": "32GB", "storage": "1TB SSD", "screen": "14英寸 2.8K OLED"},
+    "tags": ["笔记本电脑", "ThinkPad", "商务本"],
+    "status": "on_sale"
+  }
+]

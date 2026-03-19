@@ -1,0 +1,48 @@
+{
+  "index": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "analysis": {
+    "analyzer": {
+      "ik_smart_synonym": {
+        "type": "custom",
+        "tokenizer": "ik_smart",
+        "filter": ["lowercase", "synonym_filter"]
+      },
+      "ik_max_index": {
+        "type": "custom",
+        "tokenizer": "ik_max_word",
+        "filter": ["lowercase"]
+      },
+      "english_custom": {
+        "type": "custom",
+        "tokenizer": "standard",
+        "filter": ["lowercase", "english_stemmer", "asciifolding"]
+      }
+    },
+    "filter": {
+      "synonym_filter": {
+        "type": "synonym",
+        "lenient": true,
+        "synonyms": [
+          "手机, 智能手机, cellphone, smartphone, mobile phone",
+          "电脑, 计算机, computer, PC",
+          "人工智能, AI, artificial intelligence",
+          "机器学习, ML, machine learning",
+          "深度学习, deep learning, DL",
+          "数据库, DB, database",
+          "搜索引擎, search engine",
+          "编程, 开发, programming, coding",
+          "前端, frontend, front-end",
+          "后端, backend, back-end"
+        ]
+      },
+      "english_stemmer": {
+        "type": "stemmer",
+        "language": "english"
+      }
+    }
+  }
+}

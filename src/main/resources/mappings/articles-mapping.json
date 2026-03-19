@@ -1,0 +1,70 @@
+{
+  "properties": {
+    "id": {
+      "type": "keyword"
+    },
+    "title": {
+      "type": "text",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym",
+      "fields": {
+        "en": {
+          "type": "text",
+          "analyzer": "english_custom"
+        },
+        "keyword": {
+          "type": "keyword",
+          "ignore_above": 256
+        }
+      }
+    },
+    "description": {
+      "type": "text",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym",
+      "fields": {
+        "en": {
+          "type": "text",
+          "analyzer": "english_custom"
+        }
+      }
+    },
+    "body": {
+      "type": "text",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym",
+      "fields": {
+        "en": {
+          "type": "text",
+          "analyzer": "english_custom"
+        }
+      }
+    },
+    "author": {
+      "type": "keyword"
+    },
+    "category": {
+      "type": "keyword"
+    },
+    "tags": {
+      "type": "keyword"
+    },
+    "publishDate": {
+      "type": "date",
+      "format": "yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd||epoch_millis"
+    },
+    "createTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd'T'HH:mm:ss||epoch_millis"
+    },
+    "updateTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd'T'HH:mm:ss||epoch_millis"
+    },
+    "suggest": {
+      "type": "completion",
+      "analyzer": "ik_max_index",
+      "search_analyzer": "ik_smart_synonym"
+    }
+  }
+}

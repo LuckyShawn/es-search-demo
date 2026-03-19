@@ -1,0 +1,82 @@
+[
+  {
+    "id": "post-001",
+    "title": "求推荐适合Java开发的IDE，IntelliJ IDEA太贵了",
+    "content": "最近想换个Java开发工具，IntelliJ IDEA社区版功能不够用，旗舰版又太贵了。有没有性价比高的替代品？Eclipse用过觉得太卡了，VS Code配置Java环境又挺麻烦的。大家用什么IDE写Java？",
+    "author": "码农小王",
+    "tags": ["Java", "IDE", "开发工具"],
+    "likeCount": 42
+  },
+  {
+    "id": "post-002",
+    "title": "分享一下我的Elasticsearch性能调优经验",
+    "content": "最近在公司项目中对ES集群做了一轮性能优化，搜索延迟从平均500ms降低到了50ms以内。主要做了几件事：1. 优化索引mapping，减少不必要的字段索引；2. 使用filter代替query减少评分计算；3. 调整JVM堆大小和GC策略；4. 使用routing减少搜索的分片数。分享给大家参考。",
+    "author": "搜索老司机",
+    "tags": ["Elasticsearch", "性能优化", "经验分享"],
+    "likeCount": 128
+  },
+  {
+    "id": "post-003",
+    "title": "How to handle pagination in large Elasticsearch result sets?",
+    "content": "I'm building a search feature that needs to handle millions of documents. Using from/size pagination becomes very slow after page 100. I've read about search_after and scroll API but not sure which one to use. Has anyone dealt with deep pagination in ES? What's the best practice for paginating through large result sets in production?",
+    "author": "SearchDev",
+    "tags": ["Elasticsearch", "Pagination", "Best Practice"],
+    "likeCount": 76
+  },
+  {
+    "id": "post-004",
+    "title": "Docker容器内存泄漏排查记录",
+    "content": "记录一次线上Docker容器OOM的排查过程。某个Java服务运行一段时间后容器被kill，通过docker stats发现内存持续增长。排查步骤：1. 使用jmap dump堆内存；2. 用MAT分析发现是ThreadLocal没有正确清理；3. 在finally块中添加remove()调用。希望能帮到遇到类似问题的同学。",
+    "author": "运维小李",
+    "tags": ["Docker", "内存泄漏", "Java", "故障排查"],
+    "likeCount": 95
+  },
+  {
+    "id": "post-005",
+    "title": "Vue 3组合式API vs React Hooks，哪个更好用？",
+    "content": "最近项目要选前端框架，在Vue 3和React之间纠结。Vue 3的Composition API和React的Hooks看起来很相似，都是函数式的写法。但实际用下来感觉还是有不少区别：Vue的响应式系统更直观，React的单向数据流更可预测。大家觉得哪个更适合中大型项目？",
+    "author": "前端小张",
+    "tags": ["Vue", "React", "前端框架", "技术选型"],
+    "likeCount": 156
+  },
+  {
+    "id": "post-006",
+    "title": "Python数据分析入门：Pandas使用心得",
+    "content": "分享一下学习Pandas的心得体会。Pandas是Python数据分析的核心库，DataFrame和Series是最常用的数据结构。常用操作包括数据读取(read_csv)、数据清洗(dropna, fillna)、数据筛选(loc, iloc)、分组聚合(groupby)等。建议初学者从官方文档的10 Minutes to pandas开始学习。",
+    "author": "数据小白",
+    "tags": ["Python", "Pandas", "数据分析"],
+    "likeCount": 67
+  },
+  {
+    "id": "post-007",
+    "title": "微服务拆分踩过的坑，血泪教训",
+    "content": "我们团队去年把单体应用拆成了20多个微服务，结果维护成本急剧上升。教训总结：1. 不要为了微服务而微服务，先确认业务边界；2. 小团队不要拆太细；3. 分布式事务真的很难处理；4. 服务间调用链路太长，排查问题很痛苦；5. 基础设施（注册中心、配置中心、链路追踪）一定要先搭好。",
+    "author": "架构师老张",
+    "tags": ["微服务", "架构", "经验教训"],
+    "likeCount": 234
+  },
+  {
+    "id": "post-008",
+    "title": "GitHub Copilot使用一年的真实感受",
+    "content": "用了一年Copilot，分享一下真实体验。优点：写样板代码非常快，自动补全测试用例很方便，对常见模式的补全准确率很高。缺点：有时候补全的代码有安全隐患（比如SQL拼接），对复杂业务逻辑的理解还是不够，偶尔会生成过时的API。总体来说是个好用的辅助工具，但不能完全依赖。",
+    "author": "效率达人",
+    "tags": ["GitHub Copilot", "AI编程", "开发效率"],
+    "likeCount": 189
+  },
+  {
+    "id": "post-009",
+    "title": "如何设计一个高可用的分布式缓存系统？",
+    "content": "最近在设计公司的缓存架构，需要支持每秒10万+的读写请求。考虑的方案：1. Redis Cluster做分布式缓存；2. 本地缓存(Caffeine)+远程缓存(Redis)两级缓存；3. 缓存一致性用延迟双删+消息队列；4. 热key探测和本地缓存预热。有经验的大佬来讨论下？",
+    "author": "架构师老张",
+    "tags": ["Redis", "缓存", "分布式", "高可用"],
+    "likeCount": 145
+  },
+  {
+    "id": "post-010",
+    "title": "Rust学习路线推荐，从入门到实战",
+    "content": "分享下我学习Rust的路线：1. 先看The Rust Programming Language(官方书)；2. 做Rustlings练习题巩固语法；3. 看Rust By Example学实用写法；4. 用Rust写个小项目(推荐CLI工具)；5. 深入学习异步编程(tokio)和Web框架(Axum)。Rust的所有权系统一开始确实难理解，但坚持下来会感觉很值。",
+    "author": "Rust爱好者",
+    "tags": ["Rust", "编程语言", "学习路线"],
+    "likeCount": 112
+  }
+]

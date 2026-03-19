@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: es-search-demo
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+
+elasticsearch:
+  host: localhost
+  port: 9200
+  scheme: http
+  connect-timeout: 5000
+  socket-timeout: 30000
+
+app:
+  index:
+    auto-create: true
+    load-sample-data: true
